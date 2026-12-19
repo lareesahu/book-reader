@@ -179,6 +179,7 @@ async function boot() {
     if (p.total) setLoading(true, '载入中 ' + Math.round((p.loaded / p.total) * 100) + '%');
   };
   doc = await task.promise;
+  task.onProgress = null;
   total = doc.numPages;
   updateUI();
   loadToc();
