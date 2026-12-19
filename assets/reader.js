@@ -23,6 +23,7 @@ const savedTheme = localStorage.getItem('br:theme');
 if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
 
 let doc = null;
+let docReady = false;
 let book = null;
 let total = 0;
 let current = 1;
@@ -176,10 +177,10 @@ async function boot() {
   setLoading(true, '打开《' + book.title + '》…');
   const task = pdfjsLib.getDocument({ url: book.file, cMapUrl: './vendor/pdfjs/cmaps/', cMapPacked: true });
   task.onProgress = (p) => {
-    if (p.total) setLoading(true, '载入中 ' + Math.round((p.loaded / p.total) * 100) + '%');
+    if (!docReady && p.total) setLoading(true, '载入中 ' + Math.round((p.loaded / p.total) * 100) + '%');
   };
   doc = await task.promise;
-  task.onProgress = null;
+  docReady = true;
   total = doc.numPages;
   updateUI();
   loadToc();
