@@ -1,0 +1,14 @@
+[
+  {
+    "id": "renti-kexue",
+    "title": "论人体科学与现代科技",
+    "author": "钱学森",
+    "file": "books/renti-kexue.pdf",
+    "type": "pdf",
+    "pages": 643,
+    "color": "#2b3a32",
+    "ink": "#efe7d6",
+    "kicker": "人体科学",
+    "toc": "books/renti-kexue.toc.json"
+  }
+]
